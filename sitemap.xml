@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://komatsu9233-alt.github.io/naizoo-homepage/</loc>
-  </url>
-  <url>
-    <loc>https://komatsu9233-alt.github.io/naizoo-homepage/beef-hormone.html</loc>
-  </url>
+  <url><loc>https://komatsu9233-alt.github.io/naizoo-homepage/</loc></url>
+  <url><loc>https://komatsu9233-alt.github.io/naizoo-homepage/beef-hormone.html</loc></url>
+  <url><loc>https://komatsu9233-alt.github.io/naizoo-homepage/pork-hormone.html</loc></url>
 </urlset>
