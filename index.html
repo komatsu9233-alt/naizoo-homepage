@@ -182,6 +182,14 @@ body{padding-bottom:calc(61px + env(safe-area-inset-bottom))}.retail-mobile-nav{
 <style id="naizoo-live-style">
 .live-section{padding:55px 0;background:#201613}.live-section .section-head{margin-bottom:22px}.live-status{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;background:#181210;border:1px solid #725044}.live-status .btn{margin:0;flex-shrink:0}.live-status-main{min-width:0}.live-status-main strong{display:block;margin-top:8px;font-size:18px}.live-status-main p{margin:5px 0 0;font-size:13px;color:var(--muted)}.live-badge{display:inline-block;padding:4px 10px;font-size:13px;font-weight:700;border-radius:3px}.live-badge.neutral{background:#3c302a;color:#e5d1bf}.live-badge.in{background:#244637;color:#d7f3df}.live-badge.low{background:#58431c;color:#ffe5ae}.live-badge.out{background:#4c2828;color:#f4c5c5}.live-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 0 12px}.live-heading h3{font-size:19px;margin:0}.live-heading small{color:var(--muted);font-size:11px}.live-stock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.live-stock-item{padding:14px;background:#181210;border:1px solid #654338;display:flex;flex-direction:column;gap:7px;align-items:flex-start}.live-stock-item strong{font-size:15px}.live-stock-item small{font-size:12px;color:#d9b58b}.live-note{font-size:12px;color:var(--muted)}@media(max-width:720px){.live-section{padding:36px 0}.live-status{flex-direction:column;align-items:stretch;padding:14px}.live-status .btn{text-align:center}.live-stock-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.live-stock-item{padding:10px}.live-stock-item strong{font-size:14px}.live-heading{flex-wrap:wrap}.live-heading h3{font-size:17px}.live-badge{font-size:12px}.live-status-main strong{font-size:16px}}
 </style>
+<style id="hero-live-style">
+.hero-live-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:11px 13px;margin:12px 0 18px;border:1px solid #725044;background:#241a16;color:var(--cream);border-radius:3px}
+.hero-live-inner{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;min-width:0}
+.hero-live-inner strong{font-size:13px;line-height:1.5;font-weight:700}
+.hero-live-details{font-size:11px;color:#e7bd99;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.hero-live-status:hover,.hero-live-status:focus-visible{border-color:#d9b58b}
+@media(max-width:720px){.hero-live-status{padding:9px 11px;margin:10px 0 14px}.hero-live-inner strong{font-size:12px}.hero-live-details{font-size:11px}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -194,6 +202,12 @@ body{padding-bottom:calc(61px + env(safe-area-inset-bottom))}.retail-mobile-nav{
 <div class="wrap hero-inner">
 <div class="eyebrow">長野県上田市古里｜内臓精肉専門店</div>
 <h1 class="seo-name">内臓精肉店 もつ屋NAIZOO</h1>
+<a class="hero-live-status" href="#today" aria-label="本日の営業・在庫情報を見る">
+<span class="hero-live-inner" aria-live="polite">
+<span id="hero-shop-status" class="live-badge neutral">本日の営業状況を確認中</span>
+<strong id="hero-shop-hours">基本店頭営業時間 16:30〜20:30</strong>
+</span><span class="hero-live-details">営業・在庫情報 ›</span>
+</a>
 <div class="retail-banner">一般のお客様 大歓迎</div>
 <div class="hero-slogan">専門店の味を、<br/>ご家庭でも。</div>
 <p>飲食店様だけでなく、一般のお客様も気軽にご購入いただけるお肉屋さんです。焼肉・もつ鍋・煮込みに、牛・豚のホルモンや精肉を。</p>
@@ -506,5 +520,25 @@ update();
 let liveRefreshing=false;
 setInterval(async()=>{if(document.hidden||liveRefreshing)return;liveRefreshing=true;try{await refreshStoreSnapshot();}finally{liveRefreshing=false;}},60000);
 })();
-</script></body>
+</script><script id="hero-live-sync">
+(()=>{
+  const source=document.getElementById('shop-status');
+  const hours=document.getElementById('shop-hours');
+  const target=document.getElementById('hero-shop-status');
+  const targetHours=document.getElementById('hero-shop-hours');
+  if(!source||!hours||!target||!targetHours)return;
+  function syncHeroStatus(){
+    const label=source.textContent.trim();
+    const value=label.includes('Instagram')?'本日の営業状況未確認':label;
+    if(target.textContent!==value)target.textContent=value;
+    if(target.className!==source.className)target.className=source.className;
+    if(targetHours.textContent!==hours.textContent)targetHours.textContent=hours.textContent;
+  }
+  const observer=new MutationObserver(syncHeroStatus);
+  observer.observe(source,{attributes:true,attributeFilter:['class'],childList:true,characterData:true,subtree:true});
+  observer.observe(hours,{childList:true,characterData:true,subtree:true});
+  syncHeroStatus();
+})();
+</script>
+</body>
 </html>
